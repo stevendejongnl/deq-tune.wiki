@@ -10,16 +10,39 @@ to it.
 
 - **On the car screen**, Android Auto shows the app as a media app: car
   profile, EQ, volume up and down, and mute.
-- **On the phone**, the app shows the same web app as the browser does. It
-  sends each API call over Bluetooth.
+- **On the phone**, the app shows the same web app as the browser does.
 
-The phone needs the Bluetooth permissions. The app asks for them once.
+The phone needs the Bluetooth and the local network permissions. The app
+asks for them once.
+
+## Wi-Fi first, then Bluetooth
+
+The default connection is **Automatic**. On each start, and each time you
+come back to the app, it looks for the Pi on the phone's Wi-Fi network:
+
+1. the Pi's mDNS announcement (`_deq-tune._tcp`, see
+   [Installing on the Pi](Installing-on-the-Pi)),
+2. the last address where it found the Pi,
+3. every address of the phone's own subnet, at most 254, on port 8420.
+
+The first address whose `/health` answers wins. You never type an address.
+Android does not let an app read the network's MAC table, so the app cannot
+find the Pi by its MAC address.
+
+When it finds the Pi, the phone shows the page straight from the Pi, as a
+browser does, and the car screen sends its calls over Wi-Fi too. When it
+does not, or when a Wi-Fi call fails, every call goes over Bluetooth. In
+the car, wireless Android Auto holds the Wi-Fi, so the app uses Bluetooth
+there. The bar above the page says which way it is connected.
+
+The connection settings also offer **Bluetooth only** and **the Pi's access
+point**, the older way, for a car with wired Android Auto.
 
 ## The web app follows the Pi
 
-The app carries a copy of the web app. On start and each time you come
-back to the app, it asks the Pi which build it serves. When the builds
-differ, it fetches the Pi's web app over Bluetooth, in parts, checks it,
+Over Bluetooth the app shows a copy of the web app that it carries. On
+start and each time you come back to the app, it asks the Pi which build it
+serves. When the builds differ, it fetches the Pi's web app, in parts, checks it,
 and reloads into it. So after the Pi updates, the phone shows the same
 version within seconds of the next connect. Out of range, the last copy
 shows.
