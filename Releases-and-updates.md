@@ -41,8 +41,11 @@ GitHub for the latest release and writes what it found to
 
 - **Automatic updates are on by default.** A run downloads a newer
   release, checks the SHA-256, unpacks it into a staging tree, and runs
-  `uv sync` there while the Pi has internet. It swaps the trees, keeps the
-  old one as a rollback copy, restarts the backend, and waits for
+  `uv sync` there while the Pi has internet. That fills uv's cache. It
+  swaps the trees, keeps the old one as a rollback copy, and builds the
+  backend's virtualenv again in the live tree from the cache. A
+  virtualenv records its absolute path, so one built in the staging tree
+  fails after the swap. Then it restarts the backend and waits for
   `/health`. A backend that does not start gets the old tree back.
 - **The gadget waits for a moment with no DEQ session**, because a gadget
   restart during a session wedges the USB controller. A backend restart
