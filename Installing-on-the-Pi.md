@@ -79,7 +79,19 @@ Then enable the services:
 `deq-tls-proxy` needs a certificate in `/home/deq/deq-tls/`. Skip it unless
 you want to install the web app as a PWA.
 
-## 7. The access point
+## 7. Automatic updates
+
+Copy `pi-gadget/deq_updater.py` to `/usr/local/bin/`, and
+`deq-updater.service` and `deq-updater.timer` to `/etc/systemd/system/`.
+Then:
+
+    sudo systemctl daemon-reload
+    sudo systemctl enable --now deq-updater.timer
+
+From then on the Pi installs each new release by itself while it has
+internet. See [Releases and updates](Releases-and-updates).
+
+## 8. The access point
 
 On the Pi, with its client Wi-Fi connected:
 
