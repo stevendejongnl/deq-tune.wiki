@@ -41,6 +41,27 @@ It sets the volume and the source. The sources are:
 | Through (THROUGH) | The car's own audio, most likely past the processing. |
 | Stand alone | The DEQ's own mode. |
 
+## Settings
+
+The gear button in the header opens the settings page. On a phone it is
+the Settings tab. Its sections:
+
+| Section | What it holds |
+|---|---|
+| Updates | The installed and the latest release, the last check, automatic updates on or off, and "Check and update now" |
+| Wi-Fi | The networks the Pi joins. Add one, forget one, or ask the Pi to join now |
+| System | The Pi's machine statistics, and whether this page is live or a cached copy |
+| Language | The language of the app on this device |
+
+A click on the status pill opens the System section.
+
+## Notes in the corner
+
+After the Pi installs a new release, a note in the bottom-left corner
+says what is new, with a link to the changelog. "Got it" hides it for
+that version. While automatic updates are off, a second note offers a
+waiting release, with Update and Later.
+
 ## What a push sends
 
 A push sends the speaker levels, the fader and the balance, the EQ curve,

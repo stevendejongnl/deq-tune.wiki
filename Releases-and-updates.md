@@ -52,13 +52,21 @@ GitHub for the latest release and writes what it found to
   is safe.
 - **The Pi needs internet for an update.** In the car it has none, so it
   updates when it is on a Wi-Fi network with internet, such as at home.
-- **Opt out** with `{"automatic": false}` in
-  `/home/deq/deq-update-settings.json`. A run then only reports the new
-  version. Create `/home/deq/deq-update-request` to install it once.
+- **Opt out** in the app (Settings → Updates), or with
+  `{"automatic": false}` in `/home/deq/deq-update-settings.json`. A run
+  then only reports the new version. The Update button, or the file
+  `/home/deq/deq-update-request`, installs it once.
 - The updater does not update the systemd units or the files in
   `/usr/local/bin/`.
 
-> **Planned.** The web app will show a note in the bottom-left corner
-> after an update, with the new version and a link to the changelog. It
-> will also offer the opt-out, and an Update button while automatic
-> updates are off.
+### In the app
+
+Settings → Updates shows the installed and the latest release, the last
+check and its result, and the history. Its switch turns automatic updates
+on or off. "Check and update now" asks the Pi to run the updater at once.
+That needs the sudoers rule in `pi-gadget/README.md`; without it, the
+request waits for the next timer run.
+
+After an update, a note in the bottom-left corner says what is new, with a
+link to the changelog. While automatic updates are off, a second note
+offers the waiting release, with Update and Later.

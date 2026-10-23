@@ -33,6 +33,12 @@ stays silent:
 - A small curve is hard to hear over road noise. Curves of ±1.5 dB were
   not heard in tests. Curves of ±6 dB were.
 
+## Which version runs on the Pi?
+
+Settings → Updates shows the installed and the latest release, and the
+result of the last check. "No release check" there means the Pi had no
+internet at its last run.
+
 ## The header shows an undervoltage notice
 
 The Pi saw low voltage. The notice stays until the Pi restarts, because a

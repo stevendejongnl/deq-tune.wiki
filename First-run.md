@@ -23,8 +23,8 @@ Run it again to change the key. A setup step in the app is planned.
 
 ## Manage the Pi's Wi-Fi networks
 
-The Wi-Fi button in the app's header lists the networks the Pi knows. You
-can add a network or forget one there. The Pi joins a saved network by
+Settings → Wi-Fi lists the networks the Pi knows. You can add a network or
+forget one there. The Pi joins a saved network by
 itself. While the DEQ holds the USB link, the Pi refuses a change to its
 radio, because a radio change during a session can stop the link.
 

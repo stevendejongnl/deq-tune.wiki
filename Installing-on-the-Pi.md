@@ -88,6 +88,12 @@ Then:
     sudo systemctl daemon-reload
     sudo systemctl enable --now deq-updater.timer
 
+For the app's Update button, add one sudoers rule:
+
+    echo 'deq ALL=(root) NOPASSWD: /usr/bin/systemctl start --no-block deq-updater.service' \
+        | sudo tee /etc/sudoers.d/031-deq-updater
+    sudo chmod 440 /etc/sudoers.d/031-deq-updater
+
 From then on the Pi installs each new release by itself while it has
 internet. See [Releases and updates](Releases-and-updates).
 
