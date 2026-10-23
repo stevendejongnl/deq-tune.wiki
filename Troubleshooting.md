@@ -33,6 +33,13 @@ stays silent:
 - A small curve is hard to hear over road noise. Curves of ±1.5 dB were
   not heard in tests. Curves of ±6 dB were.
 
+## The app shows an old version
+
+While the Pi answers, the app loads its page from the Pi and reloads by
+itself into a newer build. It waits while you have unsaved edits. If an
+old page stays, the Pi did not answer when the page loaded: check the
+connection, then reload.
+
 ## Which version runs on the Pi?
 
 Settings → Updates shows the installed and the latest release, and the

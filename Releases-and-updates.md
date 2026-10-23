@@ -20,6 +20,16 @@ too.** Tags left on the old history made every release fail until
 v1.15.0: semantic-release found no earlier version and tried to create
 `v1.0.0` again.
 
+## Never an old copy while the Pi answers
+
+- **In a browser**, the page comes from the Pi first, and from the
+  service worker's cache only when the Pi does not answer. The Pi serves
+  the page with `Cache-Control: no-cache`. When the Pi serves a newer
+  build than the page on screen, the page reloads by itself, once per
+  build, and never over unsaved edits.
+- **In the car app**, the phone syncs its copy of the web app with the
+  Pi's build. See [The car app](The-car-app).
+
 ## The container image
 
 The image runs the backend and serves the web app. It cannot reach a DEQ,

@@ -15,6 +15,15 @@ to it.
 
 The phone needs the Bluetooth permissions. The app asks for them once.
 
+## The web app follows the Pi
+
+The app carries a copy of the web app. On start and each time you come
+back to the app, it asks the Pi which build it serves. When the builds
+differ, it fetches the Pi's web app over Bluetooth, in parts, checks it,
+and reloads into it. So after the Pi updates, the phone shows the same
+version within seconds of the next connect. Out of range, the last copy
+shows.
+
 ## Range
 
 Out of Bluetooth range, the app scans for 12 seconds. After a scan that
