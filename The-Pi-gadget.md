@@ -1,0 +1,54 @@
+# The Pi gadget
+
+`pi-gadget/deq_accessory.py` makes the Pi look like an Android tablet that
+runs Pioneer's app. It builds a USB gadget in configfs with two functions:
+the Android accessory and a USB audio source. `pi-gadget/README.md` in the
+repository has the full detail.
+
+## What a reimplementation must get right
+
+Four bugs, each paid for with a car session.
+
+1. **Open with `0x00`, and give it its 24-byte body.** Captured app traffic
+   starts mid-session, so a copy of it gets the opening command wrong.
+2. **Put the accessory interface at index 2.** A real tablet's audio
+   function has two interfaces, so audio takes 0 and 1. With the accessory
+   at 0, the link died after 1.4 to 6 seconds.
+3. **Make the audio function a source** (gadget to host): `p_chmask 3`,
+   `c_chmask 0`.
+4. **Make a feed that dies say so.** The gadget checks its audio feed on
+   each keepalive.
+
+An accessory-only device (`0x2D00`) gets no `SET_CONFIGURATION` from the
+DEQ at all. The audio function must stay.
+
+## Two kernel drivers
+
+| Driver | Why |
+|---|---|
+| `f_accessory/` | Android's accessory function. Mainline Linux never merged it, so the repository vendors it. |
+| `f_uac1_deq/` | A UAC1 audio function with the descriptors of the tablet that Pioneer's app ran on. |
+
+## The relay
+
+The gadget relays whole frames to the backend over
+`/run/deq-accessory.sock`. While a backend holds the socket, the gadget
+sends nothing of its own. When the backend detaches, the gadget sends
+keepalives until the backend comes back.
+
+`build_frame` in the gadget repeats the backend's encoder, because the Pi
+runs that file with no backend beside it.
+`backend/app/test_pi_gadget_encoder.py` checks that both give the same
+bytes.
+
+## Traps
+
+- **A gadget restart during a live session wedges the USB controller.**
+  The DEQ starts no new handshake until it loses power. A backend restart
+  is safe.
+- **Do not add a network function to the gadget.** It changes the
+  interface numbering that the DEQ depends on.
+- **The gadget log holds NUL bytes.** Read it with `grep -a`.
+- **The `description` string is a dead end.** The DEQ sends "Supported
+  application is not installed." on every handshake, also to a tablet with
+  the real app installed.

@@ -1,0 +1,45 @@
+# First run
+
+## Reach the Pi
+
+The Pi has two ways in over Wi-Fi.
+
+- **A client network.** The Pi joins a Wi-Fi network you already have, such
+  as your home network or a phone hotspot. Open `http://<pi-address>:8420`.
+- **Its own access point.** The Pi also runs a network called `deq-tune`.
+  Join it, and open `http://192.168.4.1:8420`. A captive-portal page opens
+  the app on Android.
+
+## Change the access point's key
+
+`configure-access-point.sh` without an argument sets the default key
+`deq-tune-bridge`. That key is public, because it is in the repository.
+Anyone near the car who knows it can join the access point and control the
+DEQ. Give your own key, 8 to 63 characters:
+
+    ./configure-access-point.sh "your own key"
+
+Run it again to change the key. A setup step in the app is planned.
+
+## Manage the Pi's Wi-Fi networks
+
+The Wi-Fi button in the app's header lists the networks the Pi knows. You
+can add a network or forget one there. The Pi joins a saved network by
+itself. While the DEQ holds the USB link, the Pi refuses a change to its
+radio, because a radio change during a session can stop the link.
+
+## The first link
+
+Switch the car on. The DEQ asks for its accessory within a few seconds,
+and the backend connects by itself. The app has no connect button. The
+status pill in the header says what it sees:
+
+| Pill | Meaning | What to do |
+|---|---|---|
+| connected, with the firmware version | The Pi and the DEQ talk | Nothing |
+| unit down | The Pi answers, the DEQ does not | Switch the car on, check the cable |
+| no bridge | The Pi does not answer | Join the Pi's network, or come into Bluetooth range |
+
+On each new link, the backend sets the source mode and pushes the active
+profile and EQ. A choice made while the car was off goes on at the next
+link.
