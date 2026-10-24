@@ -31,7 +31,9 @@ key is in use. Type the new key twice and
 save. The Pi restarts 5 seconds later to use the new key, so the app loses
 the Pi for about a minute. Then join the access point with the new key.
 The restart is safe while the DEQ is connected: the DEQ connects to the Pi
-again by itself, as after unplugging and plugging back in. The app never shows the key, because anyone in Bluetooth
+again by itself, as after unplugging and plugging back in. In the car app,
+a key saved this way also goes into Settings → Phone app, so the phone joins
+the access point with the new key. The app never shows the key, because anyone in Bluetooth
 range can read the API.
 
 ## Manage the Pi's Wi-Fi networks
