@@ -26,6 +26,9 @@ come back to the app, it looks for the Pi on the phone's Wi-Fi network:
 3. every address of the phone's own subnet, at most 254, on port 8420.
 
 The first address whose `/health` answers wins. You never type an address.
+The first two get up to 3 seconds to connect: after a quiet moment the Pi
+took up to a second to accept a connection. The subnet scan gives each
+address 0.6 seconds.
 Android does not let an app read the network's MAC table, so the app cannot
 find the Pi by its MAC address.
 
