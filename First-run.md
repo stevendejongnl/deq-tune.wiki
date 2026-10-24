@@ -21,8 +21,12 @@ DEQ. Give your own key, 8 to 63 characters:
 
 Run it again to change the key.
 
-Or set it in the app: **Settings → Wi-Fi → The Pi's access point**. The
-section warns while the default key is in use. Type the new key twice and
+Or set it in the app. While the default key is in use, the app asks for a
+key of your own when it starts. **Later** closes that step for good in that
+browser. A notice in the bottom-left corner then stays until the key
+changes, and its button opens the Wi-Fi settings. The same form is in
+**Settings → Wi-Fi → The Pi's access point**, which warns while the default
+key is in use. Type the new key twice and
 save. The Pi uses it from its next start, so a phone that is joined to the
 access point now stays joined until then. After that, join the access point
 with the new key. The app never shows the key, because anyone in Bluetooth

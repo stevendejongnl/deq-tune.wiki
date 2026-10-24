@@ -56,6 +56,14 @@ finds nothing, every call fails at once for 15 seconds, and then the app
 scans again. So the page shows "The Pi does not answer" quickly, and it
 finds the Pi soon after you come back into range.
 
+## Requests over Bluetooth
+
+A request travels in chunks. The phone writes one chunk at a time and waits
+until Android confirms each write: Android refuses a write while another is
+in flight. The Pi forgets the chunks of an unfinished request when a phone
+connects or goes. So a request that a lost link cut short does not break
+the next phone's first request.
+
 ## Security
 
 The Bluetooth bridge does not ask for pairing yet. Any device nearby can

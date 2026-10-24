@@ -20,6 +20,9 @@ correction curve.
 - A new profile starts flat.
 - With the DEQ connected, "Save unit's tune" keeps what the DEQ holds now
   as a profile.
+- On the Car page, Undo above the correction curve takes back the last
+  edit of that curve, as on the EQ. Its steps clear when another profile
+  opens, or when you revert a factory preset.
 
 An edit does not reach the DEQ by itself. The app offers "Apply changes".
 
