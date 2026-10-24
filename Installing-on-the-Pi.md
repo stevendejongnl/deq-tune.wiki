@@ -60,7 +60,6 @@ new version keeps your profiles.
 | `deq_accessory.py` | `/home/deq/deq_accessory.py` |
 | `deq_ble_bridge.py`, `deq_portal.py`, `deq-access-point.sh`, `deq-heartbeat.sh`, `deq-session-record.sh`, `deq-wifi-recover.sh` | `/usr/local/bin/`, executable |
 | `deq_wifi_networks.py` | `/usr/local/bin/deq-wifi-networks`, executable |
-| `deq_tls_proxy.py` | `/home/deq/deq-tune/pi-gadget/` |
 | every `.service` and `.timer` | `/etc/systemd/system/` |
 | `deq-tune.avahi.service` | `/etc/avahi/services/deq-tune.service` |
 
@@ -82,9 +81,6 @@ port 8420. The car app uses it to find the Pi on your home Wi-Fi with no
 address. Check it from another machine with
 `avahi-browse -rt _deq-tune._tcp`. When it does not show, run
 `sudo systemctl reload avahi-daemon`.
-
-`deq-tls-proxy` needs a certificate in `/home/deq/deq-tls/`. Skip it unless
-you want to install the web app as a PWA.
 
 ## 7. Automatic updates
 

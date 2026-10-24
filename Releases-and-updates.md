@@ -22,9 +22,9 @@ v1.15.0: semantic-release found no earlier version and tried to create
 
 ## Never an old copy while the Pi answers
 
-- **In a browser**, the page comes from the Pi first, and from the
-  service worker's cache only when the Pi does not answer. The Pi serves
-  the page with `Cache-Control: no-cache`. When the Pi serves a newer
+- **In a browser**, the page always comes from the Pi, which serves it
+  with `Cache-Control: no-cache`. The app is not an installable PWA, and
+  has no service worker that keeps a copy. When the Pi serves a newer
   build than the page on screen, the page reloads by itself, once per
   build, and never over unsaved edits.
 - **In the car app**, the phone syncs its copy of the web app with the
