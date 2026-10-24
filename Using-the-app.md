@@ -38,7 +38,9 @@ on − or +.
 ## Audio
 
 The audio panel shows the source, the volume, mute and the driving state.
-It sets the volume and the source. The sources are:
+It sets the volume and the source. The volume slider shows its value while
+you drag, and sends it to the DEQ when the slider rests for a moment or you
+let go. − and + change it by 1 dB. The sources are:
 
 | Source | What plays |
 |---|---|
@@ -49,7 +51,7 @@ It sets the volume and the source. The sources are:
 ## Settings
 
 The gear button in the header opens the settings page. On a phone it is
-the Settings tab. Its sections:
+the Settings tab, and the list of sections scrolls sideways. Its sections:
 
 | Section | What it holds |
 |---|---|
