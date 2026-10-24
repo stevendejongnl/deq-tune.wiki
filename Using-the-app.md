@@ -58,7 +58,7 @@ the Settings tab. Its sections:
 | Wi-Fi | The networks the Pi joins. Add one, forget one, or ask the Pi to join now. Below them, a new key for the Pi's own access point |
 | Backup | Save your own profiles, your own EQs and your stars to a file, or add them from a file. An import adds and never deletes, and skips what is there already. In the car app, Android asks where to save the file and which file to add |
 | Community | Car profiles and EQs that other people shared. Add one to your own library. See [Community library](Community-library) |
-| System | The Pi's machine statistics, and whether this page is live or a cached copy |
+| System | The DEQ's firmware version, the Pi's machine statistics, and whether this page is live or a cached copy |
 | Language | The language of the app on this device |
 
 A click on the status pill opens the System section.

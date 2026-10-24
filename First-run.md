@@ -43,7 +43,7 @@ status pill in the header says what it sees:
 
 | Pill | Meaning | What to do |
 |---|---|---|
-| connected, with the firmware version | The Pi and the DEQ talk | Nothing |
+| connected | The Pi and the DEQ talk. Settings → System shows the DEQ's firmware version | Nothing |
 | unit down | The Pi answers, the DEQ does not | Switch the car on, check the cable |
 | no bridge | The Pi does not answer | Join the Pi's network, or come into Bluetooth range |
 
