@@ -19,7 +19,14 @@ DEQ. Give your own key, 8 to 63 characters:
 
     ./configure-access-point.sh "your own key"
 
-Run it again to change the key. A setup step in the app is planned.
+Run it again to change the key.
+
+Or set it in the app: **Settings → Wi-Fi → The Pi's access point**. The
+section warns while the default key is in use. Type the new key twice and
+save. The Pi uses it from its next start, so a phone that is joined to the
+access point now stays joined until then. After that, join the access point
+with the new key. The app never shows the key, because anyone in Bluetooth
+range can read the API.
 
 ## Manage the Pi's Wi-Fi networks
 

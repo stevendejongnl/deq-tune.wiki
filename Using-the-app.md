@@ -48,8 +48,10 @@ the Settings tab. Its sections:
 
 | Section | What it holds |
 |---|---|
+| Phone app | Only in the car app: how the phone reaches the Pi (automatic, Bluetooth only, or the Pi's access point), the access point details, Search again, the permissions, and the app version |
 | Updates | The installed and the latest release, the last check, automatic updates on or off, and "Check and update now" |
-| Wi-Fi | The networks the Pi joins. Add one, forget one, or ask the Pi to join now |
+| Wi-Fi | The networks the Pi joins. Add one, forget one, or ask the Pi to join now. Below them, a new key for the Pi's own access point |
+| Backup | Save your own profiles, your own EQs and your stars to a file, or add them from a file. An import adds and never deletes, and skips what is there already. In the car app, Android asks where to save the file and which file to add |
 | System | The Pi's machine statistics, and whether this page is live or a cached copy |
 | Language | The language of the app on this device |
 
