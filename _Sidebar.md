@@ -14,5 +14,6 @@
 - [The DEQ protocol](The-DEQ-protocol)
 - [The DSP blocks](The-DSP-blocks)
 - [The Pi gadget](The-Pi-gadget)
+- [The ESP32-S3 probe](The-ESP32-S3-probe)
 - [Development and tests](Development-and-tests)
 - [Releases and updates](Releases-and-updates)

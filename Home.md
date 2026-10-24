@@ -23,8 +23,9 @@ This project is not made by, or connected to, Pioneer.
 2. [The DEQ protocol](The-DEQ-protocol): frames, the cold start, and STATUS.
 3. [The DSP blocks](The-DSP-blocks): what a profile push sends.
 4. [The Pi gadget](The-Pi-gadget): the USB side, and its traps.
-5. [Development and tests](Development-and-tests)
-6. [Releases and updates](Releases-and-updates)
+5. [The ESP32-S3 probe](The-ESP32-S3-probe): a cheaper board on the USB link, not tested in a car yet.
+6. [Development and tests](Development-and-tests)
+7. [Releases and updates](Releases-and-updates)
 
 The code is in the [repository](https://github.com/stevendejongnl/deq-tune).
 Its `README.md` and `pi-gadget/README.md` hold the detail behind these pages.
