@@ -1,5 +1,13 @@
 # Using the app
 
+## Waiting on the Pi
+
+A button or choice whose action waits on the Pi shows a spinner in place of
+its label until the Pi answers: an EQ or Live Simulation choice, Activate,
+a new or saved profile, the Wi-Fi and access point buttons, Backup and
+Community. The page does not reload into a newer version from the Pi while
+you type in a field.
+
 ## Two pages
 
 - **Sound** holds what plays: the audio panel, the EQ and the EQ library.
