@@ -30,6 +30,11 @@ the EQ's, band for band. Each band and the sum stay within ±12 dB, as in
 Pioneer's app. The library holds Pioneer's own styles (Super Bass,
 Powerful, Vocal, ...), Flat, and your own EQs.
 
+Drag a dot of the curve up or down to change its band. On a phone, a
+swipe over the chart scrolls the page: only a touch on a dot drags it.
+Undo, above the curve, takes back the last edit: a whole drag, or one tap
+on − or +.
+
 ## Audio
 
 The audio panel shows the source, the volume, mute and the driving state.
@@ -52,6 +57,7 @@ the Settings tab. Its sections:
 | Updates | The installed and the latest release, the last check, automatic updates on or off, and "Check and update now" |
 | Wi-Fi | The networks the Pi joins. Add one, forget one, or ask the Pi to join now. Below them, a new key for the Pi's own access point |
 | Backup | Save your own profiles, your own EQs and your stars to a file, or add them from a file. An import adds and never deletes, and skips what is there already. In the car app, Android asks where to save the file and which file to add |
+| Community | Car profiles and EQs that other people shared. Add one to your own library. See [Community library](Community-library) |
 | System | The Pi's machine statistics, and whether this page is live or a cached copy |
 | Language | The language of the app on this device |
 

@@ -6,6 +6,7 @@
 - [First run](First-run)
 - [The car app](The-car-app)
 - [Using the app](Using-the-app)
+- [Community library](Community-library)
 - [Troubleshooting](Troubleshooting)
 
 **Developers**
