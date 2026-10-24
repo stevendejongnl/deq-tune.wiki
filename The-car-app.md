@@ -38,7 +38,7 @@ does not, or when a Wi-Fi call fails, every call goes over Bluetooth. In
 the car, wireless Android Auto holds the Wi-Fi, so the app uses Bluetooth
 there. Settings → Phone app says which way it is connected.
 
-Pull the page down at the top to search for the Pi again and reload it. A drag that starts on a dot of an EQ chart moves the dot and never reloads the page. The page stays on the tab or settings section that you had open. A language that you choose in the app carries over between its own copy and the Pi's page. On Android 13 and later you can also pick the app's language in Android's Settings → Apps → DEQ Tune Auto → Language. The app and that setting follow each other.
+Pull the page down at the top to search for the Pi again and reload it. A drag that starts on a dot of an EQ chart moves the dot, and a sideways swipe on the settings sections scrolls them. Neither reloads the page. The page stays on the tab or settings section that you had open. A language that you choose in the app carries over between its own copy and the Pi's page. On Android 13 and later you can also pick the app's language in Android's Settings → Apps → DEQ Tune Auto → Language. The app and that setting follow each other.
 
 Settings → Phone app also offers **Bluetooth only** and **the Pi's access
 point**, the older way, for a car with wired Android Auto.
