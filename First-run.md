@@ -30,9 +30,8 @@ the Wi-Fi settings are open, so it does not cover the form. The same form is in
 key is in use. Type the new key twice and
 save. The Pi restarts 5 seconds later to use the new key, so the app loses
 the Pi for about a minute. Then join the access point with the new key.
-While the DEQ is connected, the Pi does not restart: a restart would also
-break the DEQ's USB link. The key then applies at the Pi's next start, and
-the app says so. The app never shows the key, because anyone in Bluetooth
+The restart is safe while the DEQ is connected: the DEQ connects to the Pi
+again by itself, as after unplugging and plugging back in. The app never shows the key, because anyone in Bluetooth
 range can read the API.
 
 ## Manage the Pi's Wi-Fi networks
