@@ -12,6 +12,14 @@ to it.
   profile, EQ, volume up and down, and mute.
 - **On the phone**, the app shows the same web app as the browser does.
 
+The app is called **DEQ Tune**: the web app on the phone, with an Android
+Auto part for the car screen.
+
+At a start, and at each reload, a boot screen shows the logo with its wave
+running, and a line that says what the app does: looking for the Pi,
+loading from the Pi, or loading a new version. It leaves when the page has
+drawn.
+
 The phone needs the Bluetooth and the local network permissions. The app
 asks for them once.
 
@@ -38,7 +46,7 @@ does not, or when a Wi-Fi call fails, every call goes over Bluetooth. In
 the car, wireless Android Auto holds the Wi-Fi, so the app uses Bluetooth
 there. Settings → Phone app says which way it is connected.
 
-Pull the page down at the top to search for the Pi again and reload it. A drag that starts on a dot of an EQ chart moves the dot, and a sideways swipe on the settings sections scrolls them. Neither reloads the page. The page stays on the tab or settings section that you had open. A language that you choose in the app carries over between its own copy and the Pi's page. On Android 13 and later you can also pick the app's language in Android's Settings → Apps → DEQ Tune Auto → Language. The app and that setting follow each other.
+Pull the page down at the top to search for the Pi again and reload it. A drag that starts on a dot of an EQ chart moves the dot, and a sideways swipe on the settings sections scrolls them. Neither reloads the page. The page stays on the tab or settings section that you had open. A language that you choose in the app carries over between its own copy and the Pi's page. On Android 13 and later you can also pick the app's language in Android's Settings → Apps → DEQ Tune → Language. The app and that setting follow each other.
 
 Settings → Phone app also offers **Bluetooth only** and **the Pi's access
 point**, the older way, for a car with wired Android Auto.
