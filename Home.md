@@ -14,7 +14,8 @@ This project is not made by, or connected to, Pioneer.
 3. [First run](First-run): Wi-Fi, the access point, and the first link.
 4. [The car app](The-car-app): control from Android Auto, over Bluetooth.
 5. [Using the app](Using-the-app): profiles, the EQ library, volume and mute.
-6. [Troubleshooting](Troubleshooting)
+6. [Community library](Community-library): car profiles and EQs that others shared.
+7. [Troubleshooting](Troubleshooting)
 
 ## For developers
 
