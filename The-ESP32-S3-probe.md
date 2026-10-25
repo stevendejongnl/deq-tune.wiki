@@ -83,6 +83,14 @@ A second session on 2026-10-25, with a record per boot, gave two answers:
   onto the bus, never configured the board and went quiet. The probe now
   counts the DEQ's descriptor reads to show where it stops.
 
+Later sessions the same day recorded each request the DEQ sent. Each time
+the DEQ read the device descriptor and the whole configuration
+descriptor, then dropped the board. It read no strings and never sent the
+accessory requests. Three configurations gave the same stop, the last one
+a copy of the Pi's. The one difference left from the Pi is the speed: the
+ESP32-S3's USB is full speed only, the Pi's is high speed. That is not
+proven yet. A test of the Pi limited to full speed can prove it.
+
 ## The next car session
 
 The plan:
