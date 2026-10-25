@@ -9,7 +9,7 @@
 | An Android phone | For the car app. At the bench, any browser works. |
 
 An ESP32-S3 board may one day take the Pi's place for less money. Today it
-only probes the USB link, and nobody has tried it on a real DEQ. See
+only probes the USB link, and its first try on a real DEQ failed. See
 [The ESP32-S3 probe](The-ESP32-S3-probe).
 
 ## How it connects

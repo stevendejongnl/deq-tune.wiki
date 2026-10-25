@@ -10,8 +10,8 @@ place on the DEQ's USB port. It is a probe, not a replacement yet.
   the API) is Python and runs on the Pi. An ESP-only setup needs that logic
   somewhere else. Nobody has decided where.
 - A desk test with a laptop as the host passed every stage on 2026-10-24.
-- **Nobody has run the probe against a real DEQ yet.** A car session must
-  show whether the DEQ configures the board and answers it.
+- **One car session so far (2026-10-24), and it failed.** See "The first
+  car session" below.
 
 ## The board
 
@@ -53,26 +53,40 @@ Red means the DEQ refused a frame.
 
 ## The report
 
-The probe saves its stages and counts in flash. At the next boot it prints
-them on the COM port, so a car session needs no laptop in the car. The desk
-test on 2026-10-24 gave:
+The probe keeps one record per boot in flash, for the last eight boots.
+Each boot prints the earlier records on the COM port, so a car session
+needs no laptop in the car. A desk test on 2026-10-25 gave:
 
-    REPORT boot=9 last_stage=7(hold) best_stage=7(hold) held_s=72
-    REPORT host="laptop" model="fake-deq-host" audio_mode=1 unhandled_request=0
-    REPORT sync_status=0 replies_ok=18 refused=0 last_refusal=0 on 0x00 notifications=0
-    REPORT unanswered_keepalives=15
+    REPORT boot=17 reset=poweron alive_s=91 stage=6(sync) bus_at_ms=1047 mounts=2 suspends=1 resumes=0 unmounts=0
+    REPORT   host="laptop" model="fake-deq-host" strings=6 audio_mode=1 unhandled_request=0
+    REPORT   sync_status=0
+    REPORT   held_s=18 replies_ok=12 refused=0 last_refusal=0 on 0x00 unanswered_keepalives=4 notifications=0
 
-`held_s` ends at the last answered keepalive. Keepalives with no reply
-count in `unanswered_keepalives`.
+`reset` tells a power loss from a crash. `alive_s` is how long the board
+stayed up. `held_s` ends at the last answered keepalive.
 
-## A car session
+## The first car session
 
-Not run yet. The plan:
+On 2026-10-24 the board went into the DEQ's USB-A port with a plain USB-A
+to USB-C cable, so the DEQ powered it. The DEQ showed its error at once.
+The board booted four times. The last boot reached stage 1: a host was on
+the bus, but no AOA request came. That firmware kept one record only, so
+the earlier boots are lost.
+
+The cause is not known yet. One guess is power: the DEQ's port powers the
+whole board, and the Pi has its own supply. The per-boot records exist to
+test that guess.
+
+## The next car session
+
+The plan:
 
 1. Flash the probe and read one report at home, to see that the board works.
 2. In the car, put the board's USB port into the DEQ's USB-A port in place
    of the Pi. Power the car's accessory circuit.
 3. Wait two minutes and note the LED colour.
-4. At home, plug in the COM port and read the report.
+4. At home, plug in the COM port and read the records.
+5. When the records show power loss: power the board's COM port from a
+   car USB supply as well, and try again.
 
 Build, flash and the desk test are in `esp-gadget/README.md`.
