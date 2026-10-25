@@ -73,20 +73,24 @@ The board booted four times. The last boot reached stage 1: a host was on
 the bus, but no AOA request came. That firmware kept one record only, so
 the earlier boots are lost.
 
-The cause is not known yet. One guess is power: the DEQ's port powers the
-whole board, and the Pi has its own supply. The per-boot records exist to
-test that guess.
+A second session on 2026-10-25, with a record per boot, gave two answers:
+
+- **Power.** On the DEQ's power alone, each boot lost power within about
+  one second of the DEQ seeing the board. The DEQ's port cannot run the
+  DevKit, and the DEQ flashes red. A car session needs a separate USB
+  supply on the board's COM port.
+- **Enumeration.** With that supply, the board stayed up. The DEQ came
+  onto the bus, never configured the board and went quiet. The probe now
+  counts the DEQ's descriptor reads to show where it stops.
 
 ## The next car session
 
 The plan:
 
 1. Flash the probe and read one report at home, to see that the board works.
-2. In the car, put the board's USB port into the DEQ's USB-A port in place
-   of the Pi. Power the car's accessory circuit.
+2. In the car, power the board's COM port from a car USB supply. Then put
+   the board's USB port into the DEQ's USB-A port in place of the Pi.
 3. Wait two minutes and note the LED colour.
 4. At home, plug in the COM port and read the records.
-5. When the records show power loss: power the board's COM port from a
-   car USB supply as well, and try again.
 
 Build, flash and the desk test are in `esp-gadget/README.md`.
