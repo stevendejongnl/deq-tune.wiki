@@ -58,7 +58,7 @@ new version keeps your profiles.
 | File in `pi-gadget/` | Goes to |
 |---|---|
 | `deq_accessory.py` | `/home/deq/deq_accessory.py` |
-| `deq_ble_bridge.py`, `deq_portal.py`, `deq-access-point.sh`, `deq-heartbeat.sh`, `deq-session-record.sh`, `deq-wifi-recover.sh` | `/usr/local/bin/`, executable |
+| `deq_ble_bridge.py`, `deq_ble_pairing.py`, `deq_portal.py`, `deq-access-point.sh`, `deq-heartbeat.sh`, `deq-session-record.sh`, `deq-wifi-recover.sh` | `/usr/local/bin/`, executable |
 | `deq_wifi_networks.py` | `/usr/local/bin/deq-wifi-networks`, executable |
 | every `.service` and `.timer` | `/etc/systemd/system/` |
 | `deq-tune.avahi.service` | `/etc/avahi/services/deq-tune.service` |

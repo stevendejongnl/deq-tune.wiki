@@ -75,7 +75,24 @@ in flight. The Pi forgets the chunks of an unfinished request when a phone
 connects or goes. So a request that a lost link cut short does not break
 the next phone's first request.
 
-## Security
+## Pairing
 
-The Bluetooth bridge does not ask for pairing yet. Any device nearby can
-reach the API through it. Pairing is planned.
+The Bluetooth bridge answers only a phone that has paired with the Pi. The
+Pi has no screen and no keys, so it shows no code. It accepts a new phone
+only while its pairing window is open, for 5 minutes:
+
+- after the car starts (the DEQ connects), unless you switch that off,
+- after "Pair a new phone" in the web app: Settings → Bluetooth.
+
+To pair, open the car app while the window is open. The app connects over
+Bluetooth, the Pi asks for an encrypted link, and Android asks whether to
+pair with "deq-tune". Accept it. Pair from the car app, not from Android's
+Bluetooth settings: those try classic Bluetooth, and the Pi answers "cannot
+communicate".
+
+A phone that the Pi forgot is refused. Forget "deq-tune" in the phone's
+Bluetooth settings, open the window, and pair again.
+
+Tested in the car on 2026-10-26: the phone paired in the window after the
+car started, wireless Android Auto kept working, and the phone connected
+again with no question after the window closed.

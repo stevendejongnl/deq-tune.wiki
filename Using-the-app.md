@@ -69,6 +69,7 @@ the Settings tab, and the list of sections scrolls sideways. Its sections:
 | Phone app | Only in the car app: how the phone reaches the Pi (automatic, Bluetooth only, or the Pi's access point), the access point details, Search again, the permissions, and the app version |
 | Updates | The installed and the latest release, the last check, automatic updates on or off, and "Check and update now" |
 | Wi-Fi | The networks the Pi joins. Add one, forget one, or ask the Pi to join now. Below them, a new key for the Pi's own access point |
+| Bluetooth | The pairing window for a new phone: "Pair a new phone" opens it for 5 minutes. A switch opens it at each car start. The phones that paired |
 | Backup | Save your own profiles, your own EQs and your stars to a file, or add them from a file. An import adds and never deletes, and skips what is there already. In the car app, Android asks where to save the file and which file to add |
 | Community | Car profiles and EQs that other people shared. Add one to your own library. See [Community library](Community-library) |
 | System | The DEQ's firmware version, the Pi's machine statistics, and whether this page is live, or offline because the Pi does not answer |
