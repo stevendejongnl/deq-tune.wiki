@@ -66,11 +66,27 @@ Without it, the unit answers STATUS -5 and ignores every later frame.
 | `0x0b` | source mode, then `0x1a` PLAY_READY, or the car stays silent |
 | `0x0d` | volume. Refused (-6) under THROUGH, so the backend switches mode around it |
 | `0x0f` | mute: a boolean on the wire, 1 muted, 0 playing |
+| `0x1b` | system mute, around a speaker-mode change: 1, then 0 |
 | `0x08` | the settings blob (2028 bytes), read with `0x09` first |
 | `0x05` | DSP coefficient blocks. See [The DSP blocks](The-DSP-blocks) |
 
 The backend never sends `0x16` (it erases the crash log), `0x1f` (a SET),
 or `0x19` (it switches the unit's auto-save).
+
+## The two other mutes
+
+The unit has two mutes besides `0x0f`. The APK gives their values. No real
+unit has answered either read yet.
+
+| Command | Field | Values |
+|---|---|---|
+| `0x13` set, `0x14` get | SPEAKER_MUTE_STATES | a bitmask, a set bit mutes: `0x01` front left or high left, `0x02` front right or high right, `0x04` rear left or mid left, `0x08` rear right or mid right, `0x10` subwoofer, `0x20` rear subwoofer |
+| `0x1b` set, `0x1c` get | MUTE_STATE | a boolean, as with `0x0f`: `1` sound off, `0` sound on |
+
+The app builds and reads the bitmask in `b/g/e$f`. It maps only the right
+rear subwoofer to `0x20`, and the left one to no bit. The app's `MUTE_STATE`
+enum (1 SOUND_ON, 2 SOUND_OFF) never reaches the wire. A full push in the
+app wraps its blocks in `0x1b`: `1` first, `0` last (emulator, 2026-10-26).
 
 ## Source modes
 

@@ -45,11 +45,40 @@ nearest speaker gets the most delay.
 
 ## The crossover (11, 12)
 
-Five filter slots. A profile names only slots 0 and 1, the front and rear
-high-pass filters. The person sets the other slots on the DEQ itself. So a
-push reads the unit's stored crossover from the settings blob and keeps
-those slots. A Pass slot would write identity biquads over a filter that
-somebody set.
+Five filter slots. The settings blob stores one filter per speaker type:
+front, rear, rear subwoofer and subwoofer. The speaker mode decides which
+stored filter goes into which slot. Pioneer's app does it in `b/e/ab`
+with three builders in `service/f`:
+
+| Speaker mode | Layout | Slot 0 | Slot 1 | Slot 4 |
+|---|---|---|---|---|
+| FL FR | standard | front high pass | Pass | Pass |
+| FL FR RL RR | standard | front high pass | rear high pass | Pass |
+| FL FR RL RR SW | standard | front high pass | rear high pass | subwoofer low pass |
+| FL FR RLSW RRSW | standard rear | front high pass | Pass | rear subwoofer low pass |
+| FL FR SW | standard | front high pass | Pass | subwoofer low pass |
+
+Slots 2 and 3 serve only the two NETWORK modes, which this app does not
+map yet. `backend/app/unit_crossover.py` holds the table.
+
+## The switches (9)
+
+Four bytes: RearSWEnabled, then three zeros. RearSWEnabled is 1 only in the
+FL FR RLSW RRSW mode. Pioneer's app sends this block with a speaker-mode
+change, at the end of a full push inside a system mute (`0x1b` 1 first,
+`0x1b` 0 last). This app does the same when the Speakers choice changes.
+Measured in the emulator on 2026-10-26.
+
+A profile names the front and rear high-pass filters. The unit keeps the
+others, and the Filter panel on the Car page edits them. So a push reads
+the unit's stored filters from the settings blob and sends them with the
+profile's two. A Pass slot would write identity biquads over a filter
+that somebody set.
+
+Before 2026-10-26 the backend copied stored filter n into slot n. In the
+FL FR RL RR SW mode that put the subwoofer's low pass into slot 3, which
+the standard layout does not send, so each push played the subwoofer
+unfiltered.
 
 ## The levels (0)
 

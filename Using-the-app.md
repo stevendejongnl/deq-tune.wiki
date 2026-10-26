@@ -16,6 +16,26 @@ you type in a field.
 
 On a phone, they are the Audio, EQ and Car tabs.
 
+## Display
+
+Settings → Display sets how the app looks on this device:
+
+| Setting | Choices |
+|---|---|
+| Colours | Follow the device, Dark, Light |
+| Contrast | Follow the device, Normal, High |
+| Text size | Follow the device, Normal, Large |
+| Reading | Normal, Easy reading |
+
+"Follow the device" uses the setting of the browser or phone: its light or
+dark mode, its high-contrast setting, and its default text size. With no
+such setting, the app stays dark. Easy reading helps people with dyslexia:
+it uses the Lexend typeface everywhere, also for numbers, with more space
+between letters, words and lines. The choices stay on this device.
+
+Tested in Chromium on 2026-10-26. Nobody has checked yet what the car
+app's view on Android reports for the phone's own dark mode and text size.
+
 ## Car profiles
 
 A profile describes the car: the level, distance and phase of each
@@ -28,6 +48,25 @@ correction curve.
 - A new profile starts flat.
 - With the DEQ connected, "Save unit's tune" keeps what the DEQ holds now
   as a profile.
+
+## Filters
+
+The Car page has a Filters panel, the unit's crossover. It shows each
+filter that the DEQ's speaker mode uses. The car profile sets the front
+and rear high-pass filters, so the panel only shows them. The DEQ keeps
+the others, such as the subwoofer's low pass. Pick a cutoff and a slope
+there, and the DEQ stores it and plays it at once. The panel needs the DEQ
+connected. A speaker mode with mid and high speakers (NETWORK) shows no
+filters yet.
+
+The **Speakers** choice at the top sets which speakers the DEQ drives:
+front only, front and rear, front and rear with a subwoofer, and so on.
+Pick the one that matches your car. The DEQ mutes for a moment while it
+switches, and the profile goes on again with the new layout. A filter that
+the new layout does not use leaves the list, but the DEQ keeps its value.
+
+Tested against the simulated DEQ on 2026-10-26. Nobody has tried it on a
+real DEQ in a car yet.
 - On the Car page, Undo above the correction curve takes back the last
   edit of that curve, as on the EQ. Its steps clear when another profile
   opens, or when you revert a factory preset.
@@ -89,4 +128,4 @@ waiting release, with Update and Later.
 A push sends the speaker levels, the fader and the balance, the EQ curve,
 the time alignment, and the front and rear high-pass filters. It keeps
 what the profile does not name: the subwoofer level, the level per source,
-and the crossover slots you set on the DEQ itself.
+and the filters the DEQ keeps, such as the subwoofer's low pass.
