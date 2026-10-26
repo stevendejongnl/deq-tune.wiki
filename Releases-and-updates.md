@@ -67,7 +67,16 @@ GitHub for the latest release and writes what it found to
   `{"automatic": false}` in `/home/deq/deq-update-settings.json`. A run
   then only reports the new version. The Update button, or the file
   `/home/deq/deq-update-request`, installs it once.
-- The updater does not update the systemd units or the files in
+- **Right after it installs a release, it installs the release's changed
+  programs** in `/usr/local/bin/`: the BLE bridge, its pairing rules and
+  the updater itself. It keeps each old copy as `.prev` and restarts the
+  bridge, also during a DEQ session: that drops the phone's Bluetooth link
+  for a few seconds and leaves the DEQ alone. It updates only programs that
+  the Pi has. A run with no new release leaves them alone.
+- An updater from before 2026-10-26 cannot install programs. Copy the new
+  `pi-gadget/deq_updater.py` to `/usr/local/bin/` once by hand. After that
+  it updates itself.
+- The updater does not update the systemd units or the other files in
   `/usr/local/bin/`.
 
 ### In the app
