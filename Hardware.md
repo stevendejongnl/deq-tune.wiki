@@ -8,9 +8,10 @@
 | A power bank or a car USB supply for the Pi | See "Power" below. |
 | An Android phone | For the car app. At the bench, any browser works. |
 
-An ESP32-S3 board may one day take the Pi's place for less money. Today it
-only probes the USB link, and its first try on a real DEQ failed. See
-[The ESP32-S3 probe](The-ESP32-S3-probe).
+An ESP32-S3 board cannot take the Pi's place. The DEQ needs a high-speed
+USB device, and the ESP32-S3's USB is full speed only (measured in the car
+on 2026-10-26). A cheaper replacement needs a board with high-speed USB
+device support. See [The ESP32-S3 probe](The-ESP32-S3-probe).
 
 ## How it connects
 

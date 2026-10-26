@@ -23,7 +23,7 @@ This project is not made by, or connected to, Pioneer.
 2. [The DEQ protocol](The-DEQ-protocol): frames, the cold start, and STATUS.
 3. [The DSP blocks](The-DSP-blocks): what a profile push sends.
 4. [The Pi gadget](The-Pi-gadget): the USB side, and its traps.
-5. [The ESP32-S3 probe](The-ESP32-S3-probe): a cheaper board on the USB link, not working in a car yet.
+5. [The ESP32-S3 probe](The-ESP32-S3-probe): a cheaper board on the USB link. It cannot replace the Pi: the DEQ needs a high-speed USB device.
 6. [Development and tests](Development-and-tests)
 7. [Releases and updates](Releases-and-updates)
 

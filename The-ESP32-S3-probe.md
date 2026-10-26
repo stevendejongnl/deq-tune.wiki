@@ -8,14 +8,15 @@ place on the DEQ's USB port. It is a probe.
 needs a high-speed USB device, and the ESP32-S3's USB is full speed
 only.
 
-## What works today
+## What the probe covers
 
 - The probe proves the USB link only. The backend (profiles, the EQ maths,
   the API) is Python and runs on the Pi. An ESP-only setup needs that logic
   somewhere else. Nobody has decided where.
 - A desk test with a laptop as the host passed every stage on 2026-10-24.
-- **One car session so far (2026-10-24), and it failed.** See "The first
-  car session" below.
+- Car sessions on 2026-10-24, 25 and 26. The DEQ dropped the board at
+  enumeration each time. See "The car sessions" below. No more car
+  sessions are planned.
 
 ## The board
 
@@ -69,7 +70,7 @@ needs no laptop in the car. A desk test on 2026-10-25 gave:
 `reset` tells a power loss from a crash. `alive_s` is how long the board
 stayed up. `held_s` ends at the last answered keepalive.
 
-## The first car session
+## The car sessions
 
 On 2026-10-24 the board went into the DEQ's USB-A port with a plain USB-A
 to USB-C cable, so the DEQ powered it. The DEQ showed its error at once.
@@ -109,6 +110,8 @@ job. A replacement for the Pi needs a board with high-speed USB device
 support.
 
 ## A probe session in the car
+
+No session is planned. These steps stay for a successor board.
 
 1. Flash the probe and read the records at home, to see that the board
    works.
