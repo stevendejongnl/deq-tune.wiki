@@ -9,7 +9,12 @@ the same REST API over Bluetooth Low Energy (BLE), and an Android app talks
 to it.
 
 - **On the car screen**, Android Auto shows the app as a media app: car
-  profile, EQ, volume up and down, and mute.
+  profile, EQ, volume up and down, and mute. It is a media app on
+  purpose. The app is installed from GitHub, not from Play, and Android
+  Auto's "Unknown sources" setting admits a media app but no app built on
+  the Car App Library (templates, maps). Measured on Android Auto 17.9 on
+  2026-10-26: Android Auto's log said "Package DENIED" for a sideloaded
+  template app.
 - **On the phone**, the app shows the same web app as the browser does.
 
 The app is called **DEQ Tune**: the web app on the phone, with an Android
