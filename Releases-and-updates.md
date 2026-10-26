@@ -58,8 +58,9 @@ GitHub for the latest release and writes what it found to
   fails after the swap. Then it restarts the backend and waits for
   `/health`. A backend that does not start gets the old tree back.
 - **The gadget waits for a moment with no DEQ session**, because a gadget
-  restart during a session wedges the USB controller. A backend restart
-  is safe.
+  restart ends a live session. The DEQ starts a new one within a second
+  (measured 2026-10-26), but a session with no break is better. A backend
+  restart keeps the session.
 - **The Pi needs internet for an update.** In the car it has none, so it
   updates when it is on a Wi-Fi network with internet, such as at home.
 - **Opt out** in the app (Settings → Updates), or with

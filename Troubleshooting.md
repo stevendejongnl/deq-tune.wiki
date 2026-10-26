@@ -63,9 +63,11 @@ short dip is gone by the time anyone looks. Use a stronger supply.
 journald is no help on this Pi. It has no clock battery, and journald
 discards its journal when the time jumps at boot.
 
-## Do not restart the gadget during a session
+## A gadget restart during a session
 
-`sudo systemctl restart deq-accessory` during a live DEQ session wedges the
-Pi's USB controller. The DEQ then starts no new handshake until it loses
-power. A restart of `deq-backend` is safe: the gadget keeps the link until
-the backend returns.
+`sudo systemctl restart deq-accessory` during a live DEQ session ends the
+session. The DEQ enumerates the new gadget within a second and handshakes
+again, with no replug (measured twice on 2026-10-26). An older gadget
+wedged the USB controller here until the DEQ lost power. A restart of
+`deq-backend` keeps the session: the gadget keeps the link until the
+backend returns.

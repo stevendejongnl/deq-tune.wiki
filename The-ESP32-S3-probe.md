@@ -2,7 +2,11 @@
 
 An ESP32-S3 board costs a fraction of a Raspberry Pi. `esp-gadget/` in the
 repository holds firmware that checks whether the board can take the Pi's
-place on the DEQ's USB port. It is a probe, not a replacement yet.
+place on the DEQ's USB port. It is a probe.
+
+**Result (2026-10-26): the ESP32-S3 cannot replace the Pi.** The DEQ
+needs a high-speed USB device, and the ESP32-S3's USB is full speed
+only.
 
 ## What works today
 
@@ -88,21 +92,21 @@ the DEQ read the device descriptor and the whole configuration
 descriptor, then dropped the board. It read no strings and never sent the
 accessory requests. Three configurations gave the same stop, the last one
 a copy of the Pi's. The one difference left from the Pi is the speed: the
-ESP32-S3's USB is full speed only, the Pi's is high speed. That is not
-proven yet. A test of the Pi limited to full speed can prove it.
+ESP32-S3's USB is full speed only, the Pi's is high speed.
 
-## The next step: the Pi at full speed
+## The speed test: the Pi at full speed
 
 The Pi gadget has a switch, `MAX_SPEED`, that limits it to full speed and
-changes nothing else. One car session with the Pi at full speed answers
-the question:
+changes nothing else. The test ran in the car on 2026-10-26:
 
-- The DEQ accepts the Pi at full speed: something else blocks the ESP.
-- The DEQ drops the Pi at full speed: the DEQ needs a high-speed device,
-  and the ESP32-S3 cannot do this job. A board with high-speed USB would
-  be needed.
+- At full speed, the DEQ gave the Pi an address and then dropped it. It
+  sent no accessory request, and it went to its error state. This is the
+  same point where it drops the ESP32-S3.
+- At high speed, the DEQ took the Pi at once.
 
-Not run yet.
+So the DEQ needs a high-speed device, and the ESP32-S3 cannot do this
+job. A replacement for the Pi needs a board with high-speed USB device
+support.
 
 ## A probe session in the car
 

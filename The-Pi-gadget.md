@@ -42,22 +42,28 @@ runs that file with no backend beside it.
 bytes.
 
 Before the handshake, the gadget logs each change of the USB controller's
-state and the speed it negotiated. A host that reads the descriptors and
-drops the device shows as `addressed` and then `suspended`.
+state and the speed it negotiated. The state log polls, so a host that
+drops the device within one poll can leave no line there. `dmesg` on the
+Pi shows each enumeration.
 
 ## The speed switch
 
 `MAX_SPEED` in `deq_accessory.py` is the bus speed the gadget offers. It
 stays `"high-speed"`. `"full-speed"` exists for one test, which asks
 whether the DEQ drops a full-speed device: the ESP32-S3 is full speed only
-(see [The ESP32-S3 probe](The-ESP32-S3-probe)). Not run yet. Change it only
-with the Pi off the DEQ, because a gadget restart wedges a live session.
+(see [The ESP32-S3 probe](The-ESP32-S3-probe)).
+
+The test ran in the car on 2026-10-26. At full speed the DEQ gave the Pi
+an address and then dropped it: `dmesg` showed `new device is
+full-speed` and `new address 1`, then nothing, and the DEQ went to its
+error state. At high speed the handshake came within a second. So the
+DEQ needs a high-speed device.
 
 ## Traps
 
-- **A gadget restart during a live session wedges the USB controller.**
-  The DEQ starts no new handshake until it loses power. A backend restart
-  is safe.
+- **A gadget restart ends a live session.** The DEQ enumerates the new
+  gadget within a second and handshakes again, with no replug (measured
+  twice on 2026-10-26). A backend restart keeps the session.
 - **Do not add a network function to the gadget.** It changes the
   interface numbering that the DEQ depends on.
 - **The gadget log holds NUL bytes.** Read it with `grep -a`.
