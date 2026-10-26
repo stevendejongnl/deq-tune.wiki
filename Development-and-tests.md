@@ -16,6 +16,9 @@ Open http://localhost:5173. `make help` lists every target.
     make e2e-install    # once
     make e2e            # Playwright in a real browser, no hardware
 
+`make e2e` builds the frontend and tests the build, the same bundle that
+the Pi serves. The whole run takes about 15 seconds.
+
 Rules the code follows:
 
 - A test file sits next to the code it tests: `app/foo.py` and
