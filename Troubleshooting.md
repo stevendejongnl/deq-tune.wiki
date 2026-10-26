@@ -56,7 +56,7 @@ short dip is gone by the time anyone looks. Use a stronger supply.
 | Log | What it holds |
 |---|---|
 | `/var/log/deq-aoa.log` | The gadget. It holds NUL bytes, so read it with `grep -a`. |
-| `/var/log/deq-backend.log` | The backend. |
+| `/var/log/deq-backend.log` | The backend, with one line per request: time, method, path, status, duration and client. A status poll that succeeds gets no line. No body and no query string go in. |
 | `/var/log/deq-session.log` | Each change of the link, written while the session runs. |
 | `/var/log/deq-heartbeat.log` | One line a minute, with the voltage. A file that stops means the power went. |
 
