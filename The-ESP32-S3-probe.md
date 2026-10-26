@@ -91,14 +91,26 @@ a copy of the Pi's. The one difference left from the Pi is the speed: the
 ESP32-S3's USB is full speed only, the Pi's is high speed. That is not
 proven yet. A test of the Pi limited to full speed can prove it.
 
-## The next car session
+## The next step: the Pi at full speed
 
-The plan:
+The Pi gadget has a switch, `MAX_SPEED`, that limits it to full speed and
+changes nothing else. One car session with the Pi at full speed answers
+the question:
 
-1. Flash the probe and read one report at home, to see that the board works.
+- The DEQ accepts the Pi at full speed: something else blocks the ESP.
+- The DEQ drops the Pi at full speed: the DEQ needs a high-speed device,
+  and the ESP32-S3 cannot do this job. A board with high-speed USB would
+  be needed.
+
+Not run yet.
+
+## A probe session in the car
+
+1. Flash the probe and read the records at home, to see that the board
+   works.
 2. In the car, power the board's COM port from a car USB supply. Then put
    the board's USB port into the DEQ's USB-A port in place of the Pi.
-3. Wait two minutes and note the LED colour.
+3. Wait one minute and note the LED colours of the board and the DEQ.
 4. At home, plug in the COM port and read the records.
 
 Build, flash and the desk test are in `esp-gadget/README.md`.

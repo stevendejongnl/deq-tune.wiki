@@ -41,6 +41,18 @@ runs that file with no backend beside it.
 `backend/app/test_pi_gadget_encoder.py` checks that both give the same
 bytes.
 
+Before the handshake, the gadget logs each change of the USB controller's
+state and the speed it negotiated. A host that reads the descriptors and
+drops the device shows as `addressed` and then `suspended`.
+
+## The speed switch
+
+`MAX_SPEED` in `deq_accessory.py` is the bus speed the gadget offers. It
+stays `"high-speed"`. `"full-speed"` exists for one test, which asks
+whether the DEQ drops a full-speed device: the ESP32-S3 is full speed only
+(see [The ESP32-S3 probe](The-ESP32-S3-probe)). Not run yet. Change it only
+with the Pi off the DEQ, because a gadget restart wedges a live session.
+
 ## Traps
 
 - **A gadget restart during a live session wedges the USB controller.**
