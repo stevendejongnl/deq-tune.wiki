@@ -8,17 +8,34 @@ phone cannot reach the Pi over Wi-Fi in the car. The Pi therefore carries
 the same REST API over Bluetooth Low Energy (BLE), and an Android app talks
 to it.
 
-- **On the car screen**, Android Auto shows the app as a media app: car
-  profile, EQ, volume up and down, and mute. It is a media app on
-  purpose. The app is installed from GitHub, not from Play, and Android
-  Auto's "Unknown sources" setting admits a media app but no app built on
-  the Car App Library (templates, maps). Measured on Android Auto 17.9 on
-  2026-10-26: Android Auto's log said "Package DENIED" for a sideloaded
-  template app.
+- **On the car screen**, the app shows the web app's car screen: big
+  tiles to pick a car profile and an EQ, and an Audio tab with volume
+  down, volume up (2 dB a tap) and mute. The car profiles are your own and
+  the starred ones. The EQs are No EQ, the starred ones and your own.
+  The "Full app" button opens the whole web app, with the EQ chart and the
+  speaker settings. It works only while the DEQ reports that the car is
+  parked. When the DEQ reports driving, or when no DEQ answers, the button
+  is off, and an open full app goes back to the car screen within 5
+  seconds.
+- **How the app gets onto the car screen.** The app is installed from
+  GitHub, not from Play. Android Auto's "Unknown sources" setting admits a
+  media app, but no app built on the Car App Library (templates, maps).
+  Measured on Android Auto 17.9 on 2026-10-26: Android Auto's log said
+  "Package DENIED" for a sideloaded template app. So the app says that it
+  is a media app, and an ordinary activity with the car launcher category
+  shows the web app. AABrowser (github.com/kododake/AABrowser) uses the
+  same shape. A test app with this shape showed its page on a real head
+  unit on 2026-10-27, parked. The app has no media service: with one,
+  Android Auto showed media folders and not the activity.
+- **Not tested in a car yet:** this version of the car screen, whether
+  Android Auto blocks the activity above some speed, and whether the
+  activity stays closed when the car starts. The car screen needs a Pi
+  that runs the same release, because the app shows the Pi's own build of
+  the web app.
 - **On the phone**, the app shows the same web app as the browser does.
 
-The app is called **DEQ Tune**: the web app on the phone, with an Android
-Auto part for the car screen.
+The app is called **DEQ Tune**: the web app on the phone, and the web
+app's car screen in Android Auto.
 
 At a start, and at each reload, a boot screen shows the logo with its wave
 running, and a line that says what the app does: looking for the Pi,
